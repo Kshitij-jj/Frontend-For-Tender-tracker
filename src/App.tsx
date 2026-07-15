@@ -7,8 +7,11 @@ import { TenderProgramProvider } from "./context/TenderProgramContext"
 import Layout from "./components/Layout"
 import Home from "./pages/Home"
 import Authority from "./pages/Authority"
-import Bidder from "./pages/Bidder"
+import PublishTender from "./pages/PublishTender"
+import BidListing from "./pages/BidListing"
+import BidSubmit from "./pages/BidSubmit"
 import Explore from "./pages/Explore"
+import ExploreDetail from "./pages/ExploreDetail"
 
 export default function App() {
   return (
@@ -22,8 +25,11 @@ export default function App() {
                   <Route index element={<Navigate to="/home" replace />} />
                   <Route path="/home" element={<Home />} />
                   <Route path="/authority" element={<Authority />} />
-                  <Route path="/bidder" element={<Bidder />} />
+                  <Route path="/authority/publish" element={<PublishTender />} />
+                  <Route path="/bid" element={<BidListing />} />
+                  <Route path="/bid/:tenderId" element={<BidSubmit />} />
                   <Route path="/explore" element={<Explore />} />
+                  <Route path="/explore/:tenderId" element={<ExploreDetail />} />
                   <Route path="*" element={<Navigate to="/home" replace />} />
                 </Route>
               </Routes>

@@ -1,12 +1,14 @@
 import { Clock, Trophy } from "lucide-react"
 import ScoreDonut from "./ScoreDonut"
+import { useCountdown } from "../hooks/useCountdown"
 
 interface TenderCardProps {
   title: string
   isOpenStatus: boolean
   priceWeight: number
   timelineWeight: number
-  deadlineLabel: string
+  deadlineLabel?: string
+  deadlineTimestamp?: number
   bidsLabel?: string
   winnerShort?: string
   selected?: boolean
@@ -19,11 +21,21 @@ export default function TenderCard({
   priceWeight,
   timelineWeight,
   deadlineLabel,
+  deadlineTimestamp,
   bidsLabel,
   winnerShort,
   selected,
   onClick,
 }: TenderCardProps) {
+  const { label: countdownLabel, urgent } = useCountdown(
+    isOpenStatus ? deadlineTimestamp : null,
+  )
+
+  const timeLabel = deadlineTimestamp
+    ? isOpenStatus
+      ? countdownLabel
+      : "Closed"
+    : deadlineLabel
   return (
     <div
       onClick={onClick}
@@ -60,8 +72,12 @@ export default function TenderCard({
       </div>
 
       <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs text-ink-400">
-        <span className="flex items-center gap-1">
-          <Clock size={13} /> {deadlineLabel}
+        <span
+          className={`flex items-center gap-1 ${
+            urgent && isOpenStatus ? "font-semibold text-red-600" : ""
+          }`}
+        >
+          <Clock size={13} /> {timeLabel}
         </span>
         {bidsLabel && <span>{bidsLabel}</span>}
       </div>

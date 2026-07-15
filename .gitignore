@@ -5,6 +5,8 @@ node_modules/
 dist/
 build/
 
+*.zip
+*.py
 # Logs
 logs
 *.log

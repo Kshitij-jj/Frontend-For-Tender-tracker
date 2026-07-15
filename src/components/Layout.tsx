@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom"
+import { NavLink, Outlet, useLocation } from "react-router-dom"
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui"
 import { Gavel, Home, LayoutDashboard, ScrollText } from "lucide-react"
 import { PROGRAM_ID } from "../lib/constants"
@@ -6,23 +6,25 @@ import { PROGRAM_ID } from "../lib/constants"
 const navItems = [
   { to: "/home", label: "Home", icon: Home },
   { to: "/authority", label: "Authority", icon: LayoutDashboard },
-  { to: "/bidder", label: "Bidder", icon: Gavel },
+  { to: "/bid", label: "Bids", icon: Gavel },
   { to: "/explore", label: "Explore", icon: ScrollText },
 ]
 
 export default function Layout() {
+  const location = useLocation()
+  const isAdmin = location.pathname.startsWith("/authority")
+
   return (
     <div className="min-h-screen bg-surface">
       <header className="sticky top-0 z-20 border-b border-line bg-white/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <div className="flex items-center gap-8">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-white">
-                <Gavel size={16} />
-              </div>
-              <span className="text-sm font-bold text-ink-900">
-                Tender Chain
-              </span>
+            <div className="flex items-center gap-3">
+              <img 
+                src={isAdmin ? "/logo-stacked.png" : "/logo-straight.png"} 
+                alt="TenderChain Logo" 
+                className={`w-auto object-contain style-logo-sync ${isAdmin ? "h-10" : "h-7"}`} 
+              />
               <span className="badge-devnet">DEVNET</span>
             </div>
 
